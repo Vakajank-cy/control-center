@@ -19,7 +19,7 @@ Control Center is a small program that runs quietly on the home PC (the one that
 | 🧩 **Apps** | which of my apps are installed and running, start or close them, and which have a newer version on GitHub. |
 | 🔔 **Alerts** | if the radio stops for about a minute it is restarted automatically and your phone gets a notification (ntfy, the same topic as the radio). Also warns when a disk is almost full. |
 
-The page works like an app on the phone: in the browser choose **Add to Home Screen**.
+The page works like an app on the phone: in the browser choose **Add to Home Screen**. It is in Lithuanian, English and Russian (the LT / EN / RU button switches).
 
 ## Install
 
