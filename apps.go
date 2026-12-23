@@ -11,6 +11,7 @@ type AppDef struct {
 	Name    string
 	Repo    string
 	Exe     string   // process name
+	OldExe  string   // process name before the app got its new name
 	Paths   []string // where it can be, %LOCALAPPDATA% etc. are expanded
 	Other   []string // where it can be on a Mac or Linux (globs allowed, $HOME expanded)
 	RegName string   // name in "Apps & features", to read the installed version
@@ -30,9 +31,9 @@ var knownApps = []AppDef{
 	{ID: "prism", Name: "Prism", Repo: "Vakajank-cy/prism", Exe: "Prism.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Prism\Prism.exe`}, Other: []string{"/Applications/Prism.app/Contents/MacOS/*", "$HOME/Applications/Prism.app/Contents/MacOS/*", "$HOME/Applications/Prism*.AppImage", "$HOME/Downloads/Prism*.AppImage", "/usr/bin/prism", "/opt/Prism/prism"}, RegName: "Prism"},
 	{ID: "frameline", Name: "Frameline", Repo: "Vakajank-cy/frameline", Exe: "Frameline.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Frameline\Frameline.exe`}, Other: []string{"/Applications/Frameline.app/Contents/MacOS/*", "$HOME/Applications/Frameline.app/Contents/MacOS/*", "$HOME/Applications/Frameline*.AppImage", "$HOME/Downloads/Frameline*.AppImage", "/usr/bin/frameline", "/opt/Frameline/frameline"}, RegName: "Frameline"},
 	{ID: "cadenza", Name: "Cadenza", Repo: "Vakajank-cy/cadenza", Exe: "Cadenza.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Cadenza\Cadenza.exe`}, Other: []string{"/Applications/Cadenza.app/Contents/MacOS/*", "$HOME/Applications/Cadenza.app/Contents/MacOS/*", "$HOME/Applications/Cadenza*.AppImage", "$HOME/Downloads/Cadenza*.AppImage", "/usr/bin/cadenza", "/opt/Cadenza/cadenza"}},
-	{ID: "pigiau", Name: "Pigiau", Repo: "Vakajank-cy/pigiau", Exe: "Pigiau.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Pigiau\Pigiau.exe`}, Other: []string{"/Applications/Pigiau.app/Contents/MacOS/*", "$HOME/Applications/Pigiau.app/Contents/MacOS/*", "$HOME/Applications/Pigiau*.AppImage", "$HOME/Downloads/Pigiau*.AppImage", "/usr/bin/pigiau", "/opt/Pigiau/pigiau"}, RegName: "Pigiau"},
-	{ID: "room404", Name: "404 kambarys", Repo: "Vakajank-cy/room-404", Exe: "404 kambarys.exe", Paths: []string{`%LOCALAPPDATA%\Programs\404 kambarys\404 kambarys.exe`}, Other: []string{"/Applications/404 kambarys.app/Contents/MacOS/*", "$HOME/Applications/404 kambarys.app/Contents/MacOS/*", "$HOME/Applications/404*kambarys*.AppImage", "$HOME/Downloads/404*kambarys*.AppImage", "/usr/bin/404-kambarys", "/opt/404*kambarys/404-kambarys"}, RegName: "404 kambarys"},
-	{ID: "ek", Name: "Europos Keliai", Repo: "Vakajank-cy/europos-keliai", Exe: "EuroposKeliai.exe", Paths: []string{`%LOCALAPPDATA%\Programs\EuroposKeliai\EuroposKeliai.exe`}, Other: []string{"/Applications/EuroposKeliai.app/Contents/MacOS/*", "$HOME/Applications/EuroposKeliai.app/Contents/MacOS/*", "$HOME/Applications/EuroposKeliai*.AppImage", "$HOME/Downloads/EuroposKeliai*.AppImage", "/usr/bin/europoskeliai", "/opt/EuroposKeliai/europoskeliai"}},
+	{ID: "pigiau", Name: "Cheaper", Repo: "Vakajank-cy/pigiau", Exe: "Cheaper.exe", OldExe: "Pigiau.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Cheaper\Cheaper.exe`, `%LOCALAPPDATA%\Programs\Pigiau\Cheaper.exe`, `%LOCALAPPDATA%\Programs\Pigiau\Pigiau.exe`}, Other: []string{"/Applications/Cheaper.app/Contents/MacOS/*", "$HOME/Applications/Cheaper.app/Contents/MacOS/*", "$HOME/Applications/Cheaper*.AppImage", "$HOME/Downloads/Cheaper*.AppImage", "/Applications/Pigiau.app/Contents/MacOS/*", "$HOME/Applications/Pigiau.app/Contents/MacOS/*", "$HOME/Applications/Pigiau*.AppImage", "$HOME/Downloads/Pigiau*.AppImage", "/usr/bin/pigiau", "/opt/Pigiau/pigiau"}, RegName: "Cheaper"},
+	{ID: "room404", Name: "Room 404", Repo: "Vakajank-cy/room-404", Exe: "Room 404.exe", OldExe: "404 kambarys.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Room 404\Room 404.exe`, `%LOCALAPPDATA%\Programs\404 kambarys\Room 404.exe`, `%LOCALAPPDATA%\Programs\404 kambarys\404 kambarys.exe`}, Other: []string{"/Applications/Room 404.app/Contents/MacOS/*", "$HOME/Applications/Room 404.app/Contents/MacOS/*", "$HOME/Applications/Room*404*.AppImage", "$HOME/Downloads/Room*404*.AppImage", "/Applications/404 kambarys.app/Contents/MacOS/*", "$HOME/Applications/404 kambarys.app/Contents/MacOS/*", "$HOME/Applications/404*kambarys*.AppImage", "$HOME/Downloads/404*kambarys*.AppImage", "/usr/bin/404-kambarys", "/opt/404*kambarys/404-kambarys"}, RegName: "Room 404"},
+	{ID: "ek", Name: "Roads of Europe", Repo: "Vakajank-cy/europos-keliai", Exe: "RoadsOfEurope.exe", OldExe: "EuroposKeliai.exe", Paths: []string{`%LOCALAPPDATA%\Programs\RoadsOfEurope\RoadsOfEurope.exe`, `%LOCALAPPDATA%\Programs\EuroposKeliai\RoadsOfEurope.exe`, `%LOCALAPPDATA%\Programs\EuroposKeliai\EuroposKeliai.exe`}, Other: []string{"/Applications/Roads of Europe.app/Contents/MacOS/*", "$HOME/Applications/Roads of Europe.app/Contents/MacOS/*", "$HOME/Applications/RoadsOfEurope*.AppImage", "$HOME/Downloads/RoadsOfEurope*.AppImage", "/Applications/EuroposKeliai.app/Contents/MacOS/*", "$HOME/Applications/EuroposKeliai.app/Contents/MacOS/*", "$HOME/Applications/EuroposKeliai*.AppImage", "$HOME/Downloads/EuroposKeliai*.AppImage", "/usr/bin/europoskeliai", "/opt/EuroposKeliai/europoskeliai"}},
 	{ID: "amber", Name: "Amber", Repo: "Vakajank-cy/amber", Exe: "Amber.exe", Paths: []string{`%LOCALAPPDATA%\Programs\Amber\Amber.exe`}},
 }
 
@@ -92,7 +93,7 @@ func listApps() []AppState {
 	var out []AppState
 	for _, a := range knownApps {
 		p := a.path()
-		st := AppState{ID: a.ID, Name: a.Name, Repo: a.Repo, Installed: p != "", Running: running[lower(a.Exe)], CanStop: !a.NoStop}
+		st := AppState{ID: a.ID, Name: a.Name, Repo: a.Repo, Installed: p != "", Running: running[lower(a.Exe)] || (a.OldExe != "" && running[lower(a.OldExe)]), CanStop: !a.NoStop}
 		if a.RegName != "" {
 			st.Version = reg[lower(a.RegName)]
 		}
@@ -138,6 +139,9 @@ func appAction(id, action string) error {
 	case "stop":
 		if a.NoStop {
 			return errors.New("use Restart radio")
+		}
+		if a.OldExe != "" && runningProcesses()[lower(a.OldExe)] {
+			return killProcess(a.OldExe)
 		}
 		return killProcess(a.Exe)
 	}
