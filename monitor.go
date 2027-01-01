@@ -211,6 +211,7 @@ func (s *Server) watch() {
 		}
 		if tick%180 == 0 { // every hour
 			go s.refreshReleases()
+			go s.projects.refresh()
 		}
 		tick++
 		time.Sleep(20 * time.Second)

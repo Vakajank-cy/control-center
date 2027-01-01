@@ -26,7 +26,7 @@ import (
 )
 
 const (
-	appVersion = "1.2.1"
+	appVersion = "1.3.0"
 	updateRepo = "Vakajank-cy/control-center"
 	port       = 8650
 )
@@ -62,6 +62,7 @@ type Server struct {
 	releases map[string]GhRelease
 	relAt    time.Time
 	cpu      float64
+	projects Projects
 }
 
 func dataDir() string {
@@ -346,6 +347,7 @@ func (s *Server) handler() http.Handler {
 		}
 		jsonOut(w, 500, map[string]string{"error": err.Error()})
 	})
+	s.projectRoutes(api)
 	api("/api/quit", true, func(w http.ResponseWriter, r *http.Request) {
 		jsonOut(w, 200, map[string]bool{"ok": true})
 		go func() { time.Sleep(300 * time.Millisecond); os.Exit(0) }()
@@ -393,7 +395,7 @@ func (s *Server) status() map[string]any {
 		topic = radioConfig().NtfyTopic
 	}
 	return map[string]any{
-		"version": appVersion, "pc": pcInfo(cpu), "drives": listDrives(), "radio": radio, "apps": apps, "backup": lastBackup(),
+		"version": appVersion, "pc": pcInfo(cpu), "drives": listDrives(), "radio": radio, "apps": apps, "backup": lastBackup(), "projects": s.projects.list(),
 		"events": events, "settings": map[string]any{"alerts": cfg.Alerts, "autoRestart": cfg.AutoRestart, "ntfyTopic": cfg.NtfyTopic, "topic": topic, "lang": cfg.Lang},
 		"addresses": addresses(), "now": time.Now(),
 	}

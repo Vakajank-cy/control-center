@@ -12,6 +12,7 @@ Control Center is a small program that runs quietly on the home PC (the one that
 
 | | |
 |---|---|
+| 📁 **Projects** | how many projects are finished, and the whole list: in progress, planned, on hold, finished. Everything in my [App Store](https://vakajank-cy.github.io/vakajank-cy-github-io/store/) is added by itself; other projects can be added, edited and deleted on the page. |
 | 📻 **Radio** | on air or not, what is playing, listeners, songs today, DJ sets. **Restart radio** (it refuses while the news is being prepared). |
 | 🖥️ **Computer** | processor, memory, how long it has been on, battery, every disk with free space. |
 | ⚡ **Power** | lock, sleep, restart, shut down (30 seconds to cancel), cancel. |
@@ -27,6 +28,8 @@ The page works like an app on the phone: in the browser choose **Add to Home Scr
 2. Run it on the PC. The page opens: choose a password (this can only be done on the PC itself).
 3. Windows may ask whether to allow it on the network: choose **Private networks** so your phone can reach it.
 4. On the phone open the address shown under **Settings** (same Wi-Fi), or the PC's Tailscale address with port `8650`.
+
+To update, run a newer `ControlCenter.exe`: it closes the older one and takes its place, keeping your password and settings.
 
 Control Center starts by itself when you sign in to Windows. Settings are in `%APPDATA%\Control Center`.
 
